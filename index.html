@@ -367,14 +367,18 @@
         linear-gradient(145deg, #d9edff0f, #a99eff04 56%, #cde2ff06),
         #111623bd;
       box-shadow: inset 0 1px 1px #ffffff36, inset 0 -1px 1px #d0dfff0f, 0 16px 36px #0003;
+      will-change: transform;
       transition: transform .5s var(--spring), border-color .3s, box-shadow .4s;
+    }
+    .card.is-tilting {
+      transition: transform .12s cubic-bezier(.22, 1, .36, 1), border-color .3s, box-shadow .3s;
     }
     .card.reveal:not(.is-visible):not(:focus-within) { opacity: 0; }
     .card.reveal.is-visible { animation: heroReveal .6s var(--spring) var(--delay) backwards; }
     .card.reveal:focus-within { animation: none; }
     .card.glass-hover::after {
-      background: radial-gradient(340px circle at var(--mx) var(--my), #afd9ff14, transparent 75%);
-      z-index: -1;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(225, 240, 255, .18), rgba(125, 211, 252, .08) 44%, transparent 74%);
+      z-index: 1;
     }
     .card:is(:hover,:focus-within) {
       border-color: #c3dfff61;
@@ -1096,6 +1100,7 @@
 
     function render(filter) {
       revealObserver?.disconnect();
+      tilted = null;
       currentList = filter === "all" ? WORKS : WORKS.filter(w => w.category === filter);
       countNote.textContent = `当前展示 ${currentList.length} 件作品`;
       grid.classList.toggle("list-view", currentView === "list");
@@ -1252,7 +1257,10 @@
       cancelAnimationFrame(pointerFrame);
       pointerFrame = 0;
       cursorSpotlight.style.opacity = "0";
-      if (tilted) tilted.style.transform = "";
+      if (tilted) {
+        tilted.classList.remove("is-tilting");
+        tilted.style.transform = "";
+      }
       tilted = null;
       study.style.removeProperty("--drift-x");
       study.style.removeProperty("--drift-y");
@@ -1265,16 +1273,26 @@
       const card = target.closest(".card");
       const rect = el?.getBoundingClientRect();
       const bounds = card === el ? rect : card?.getBoundingClientRect();
-      if (tilted && tilted !== card) tilted.style.transform = "";
+      if (tilted && tilted !== card) {
+        tilted.classList.remove("is-tilting");
+        tilted.style.transform = "";
+      }
       tilted = card;
       if (rect) {
         el.style.setProperty("--mx", `${x - rect.left}px`);
         el.style.setProperty("--my", `${y - rect.top}px`);
       }
-      if (bounds && !grid.classList.contains("list-view")) {
-        const rx = (.5 - (y - bounds.top) / bounds.height) * 2;
-        const ry = ((x - bounds.left) / bounds.width - .5) * 2.6;
-        card.style.transform = `perspective(1200px) translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      if (bounds) {
+        const px = Math.min(Math.max((x - bounds.left) / bounds.width, 0), 1);
+        const py = Math.min(Math.max((y - bounds.top) / bounds.height, 0), 1);
+        const isList = grid.classList.contains("list-view");
+        const rx = (.5 - py) * (isList ? 4.5 : 9);
+        const ry = (px - .5) * (isList ? 5 : 10.5);
+        const lift = isList ? -4 : -6;
+        const scale = isList ? 1.008 : 1.016;
+        const persp = isList ? 1100 : 950;
+        card.classList.add("is-tilting");
+        card.style.transform = `perspective(${persp}px) translateY(${lift}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(${scale},${scale},${scale})`;
       }
       cursorSpotlight.style.opacity = "1";
       cursorSpotlight.style.transform = `translate3d(${x}px,${y}px,0)`;
