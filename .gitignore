@@ -1,0 +1,6 @@
+release-media/
+*.mp4
+*.mov
+*.mkv
+Thumbs.db
+.DS_Store
