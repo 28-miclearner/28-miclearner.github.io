@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>吴昊 · AI 内容与交互作品集</title>
-  <meta name="description" content="广东外语外贸大学数字经济硕士在读。聚焦 AI 视频创作、商业案例可视化与轻量化交互原型落地。">
+  <title>吴昊 · AI 视频与创意工程作品集</title>
+  <meta name="description" content="广东外语外贸大学数字经济硕士在读。专注代码直出动画、视觉叙事、商业数据可视化与交互网页创作。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #06080d;
-      --text: #f1f5f9;
-      --text-soft: #d3dce8;
-      --text-dim: #94a3b8;
-      --line: rgba(226, 238, 255, 0.14);
-      --line-bright: rgba(235, 245, 255, 0.52);
-      --glass-base: rgba(34, 42, 66, 0.36);
-      --glass-card: rgba(18, 23, 36, 0.54);
+      --bg: #05070c;
+      --text: #f3f6fc;
+      --text-soft: #d5deec;
+      --text-dim: #92a1b8;
+      --line: rgba(226, 238, 255, 0.13);
+      --line-bright: rgba(235, 245, 255, 0.56);
+      --glass-base: rgba(30, 38, 62, 0.36);
+      --glass-card: rgba(14, 19, 32, 0.58);
       --accent: #7dd3fc;
       --accent-2: #b9a7ff;
-      --radius: 20px;
-      --max: 1120px;
+      --warm: #f6c47f;
+      --radius: 22px;
+      --max: 1160px;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -39,17 +40,84 @@
       overflow-x: hidden;
     }
 
-    /* Ambient liquid backdrop so frosted glass has soft light to refract */
-    .ambient {
+    /* Living aurora ambient backdrop + ultra-fine dot grid */
+    .backdrop {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background:
-        radial-gradient(860px 520px at 12% -6%, rgba(92, 178, 255, 0.2), transparent 62%),
-        radial-gradient(740px 500px at 88% 8%, rgba(167, 139, 250, 0.17), transparent 60%),
-        radial-gradient(640px 440px at 22% 72%, rgba(56, 189, 248, 0.09), transparent 62%),
-        radial-gradient(820px 520px at 82% 94%, rgba(129, 140, 248, 0.12), transparent 64%);
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .orb-a {
+      width: 680px;
+      height: 680px;
+      left: -140px;
+      top: -180px;
+      background: radial-gradient(circle, rgba(78, 178, 255, 0.52), rgba(56, 189, 248, 0.08) 65%, transparent 72%);
+      animation: orbFloatA 26s ease-in-out infinite alternate;
+    }
+
+    .orb-b {
+      width: 620px;
+      height: 620px;
+      right: -120px;
+      top: 40px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.48), rgba(129, 140, 248, 0.08) 65%, transparent 72%);
+      animation: orbFloatB 30s ease-in-out infinite alternate;
+    }
+
+    .orb-c {
+      width: 560px;
+      height: 560px;
+      left: 34%;
+      bottom: -240px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34), rgba(167, 139, 250, 0.14) 55%, transparent 72%);
+      animation: orbFloatA 34s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(85px, 55px, 0) scale(1.08); }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-75px, 68px, 0) scale(1.06); }
+    }
+
+    .film-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      background-image:
+        radial-gradient(rgba(226, 238, 255, 0.9) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    .cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(
+        460px circle at var(--sx, 50vw) var(--sy, 30vh),
+        rgba(125, 211, 252, 0.11),
+        rgba(167, 139, 250, 0.05) 45%,
+        transparent 72%
+      );
     }
 
     .wrap {
@@ -61,7 +129,7 @@
       padding: 0 24px;
     }
 
-    /* Liquid Glass interactive sheen mixin */
+    /* Liquid Glass interactive sheen */
     .glass-hover {
       position: relative;
       overflow: hidden;
@@ -78,9 +146,9 @@
       pointer-events: none;
       z-index: 1;
       background: radial-gradient(
-        circle 150px at var(--mx) var(--my),
+        circle 160px at var(--mx) var(--my),
         rgba(255, 255, 255, 0.28),
-        rgba(138, 202, 255, 0.12) 42%,
+        rgba(125, 211, 252, 0.12) 42%,
         transparent 72%
       );
       opacity: 0;
@@ -97,7 +165,7 @@
       z-index: 2;
     }
 
-    /* Reusable Liquid Glass pill */
+    /* Liquid Glass Pill */
     .glass-pill {
       display: inline-flex;
       align-items: center;
@@ -107,15 +175,16 @@
       text-decoration: none;
       cursor: pointer;
       color: #eef4ff;
+      font-family: inherit;
       border: 1px solid rgba(226, 238, 255, 0.24);
       background:
-        radial-gradient(ellipse at 28% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 62%),
+        radial-gradient(ellipse at 28% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 62%),
         linear-gradient(155deg, rgba(220, 234, 255, 0.14), rgba(167, 139, 250, 0.08) 58%, rgba(255, 255, 255, 0.04)),
         var(--glass-base);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.44),
         inset 0 -1px 6px rgba(138, 172, 255, 0.2),
-        0 8px 24px rgba(0, 0, 0, 0.32);
+        0 8px 24px rgba(0, 0, 0, 0.34);
       backdrop-filter: blur(18px) saturate(185%);
       -webkit-backdrop-filter: blur(18px) saturate(185%);
       transition: transform 0.26s var(--spring), border-color 0.24s ease, box-shadow 0.26s var(--spring), color 0.2s ease, background 0.26s ease;
@@ -126,30 +195,43 @@
       border-color: var(--line-bright);
       color: #fff;
       box-shadow:
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.62),
-        inset 0 -1px 8px rgba(125, 211, 252, 0.28),
-        0 12px 30px rgba(0, 0, 0, 0.4),
-        0 0 22px rgba(125, 211, 252, 0.18);
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 8px rgba(125, 211, 252, 0.3),
+        0 12px 30px rgba(0, 0, 0, 0.42),
+        0 0 24px rgba(125, 211, 252, 0.2);
     }
 
     .glass-pill:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(0) scale(0.975);
     }
 
     .glass-pill:focus-visible {
-      outline: 2px solid rgba(186, 230, 253, 0.85);
+      outline: 2px solid rgba(186, 230, 253, 0.9);
       outline-offset: 2px;
     }
 
-    /* Top Navigation */
+    /* Sticky Top Navigation + Scroll Progress */
     header.nav {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(18px) saturate(175%);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      background: rgba(6, 8, 13, 0.62);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      background: rgba(5, 7, 12, 0.62);
       border-bottom: 1px solid rgba(226, 238, 255, 0.08);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), #f4b8e4);
+      box-shadow: 0 0 12px rgba(125, 211, 252, 0.65);
+      pointer-events: none;
     }
 
     .nav-inner {
@@ -181,11 +263,17 @@
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.85);
+      animation: dotPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(125, 211, 252, 0.65); transform: scale(1); }
+      50% { box-shadow: 0 0 18px rgba(185, 167, 255, 0.95); transform: scale(1.16); }
     }
 
     .nav-links {
@@ -203,46 +291,72 @@
     }
 
     .nav-links .glass-pill.accent {
-      border-color: rgba(186, 230, 253, 0.44);
+      border-color: rgba(186, 230, 253, 0.46);
       background:
-        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.3) 0%, transparent 62%),
-        linear-gradient(135deg, rgba(125, 211, 252, 0.28), rgba(167, 139, 250, 0.26)),
+        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.34) 0%, transparent 62%),
+        linear-gradient(135deg, rgba(125, 211, 252, 0.28), rgba(167, 139, 250, 0.28)),
         rgba(32, 48, 76, 0.48);
       color: #ffffff;
       font-weight: 600;
     }
 
-    /* Hero */
+    /* Hero + Staggered Entrance */
     .hero {
-      padding: 62px 0 40px;
+      padding: 68px 0 38px;
+    }
+
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(6px);
+      animation: heroReveal 0.72s var(--spring) forwards;
+    }
+
+    .hero-enter.d1 { animation-delay: 0.04s; }
+    .hero-enter.d2 { animation-delay: 0.13s; }
+    .hero-enter.d3 { animation-delay: 0.22s; }
+    .hero-enter.d4 { animation-delay: 0.31s; }
+
+    @keyframes heroReveal {
+      to { opacity: 1; transform: none; filter: blur(0); }
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      padding: 6px 14px;
+      gap: 9px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: #dbeafe;
-      margin-bottom: 18px;
-      border: 1px solid rgba(226, 238, 255, 0.2);
+      letter-spacing: 0.025em;
+      color: #e0f2fe;
+      margin-bottom: 20px;
+      border: 1px solid rgba(226, 238, 255, 0.22);
       background:
-        radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.16), transparent 65%),
+        radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.18), transparent 65%),
         rgba(28, 38, 60, 0.4);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), 0 6px 20px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.34), 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 10px rgba(110, 231, 183, 0.85);
+      animation: dotPulse 2.4s ease-in-out infinite;
     }
 
     .hero h1 {
       margin: 0 0 20px;
-      font-size: clamp(32px, 4.8vw, 50px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.13;
+      letter-spacing: -0.028em;
       font-weight: 700;
-      background: linear-gradient(180deg, #ffffff 0%, #c8d5e6 100%);
+      background: linear-gradient(125deg, #ffffff 0%, #dbeafe 42%, #c4b5fd 82%, #f1f5f9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -251,48 +365,121 @@
     .hero-intro {
       display: grid;
       gap: 10px;
-      max-width: 640px;
+      max-width: 680px;
+      margin-bottom: 30px;
     }
 
     .hero-intro p {
       margin: 0;
-      font-size: clamp(14.5px, 1.5vw, 16px);
+      font-size: clamp(14.8px, 1.6vw, 16.5px);
       line-height: 1.78;
       color: var(--text-soft);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    /* Filter Toolbar with Liquid Glass Dock */
+    /* Compact Liquid Glass Metrics Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 780px;
+    }
+
+    .stat-card {
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(226, 238, 255, 0.14);
+      background:
+        linear-gradient(150deg, rgba(226, 238, 255, 0.1), rgba(167, 139, 250, 0.04) 60%, rgba(10, 14, 24, 0.25)),
+        rgba(16, 22, 36, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      transition: transform 0.26s var(--spring), border-color 0.24s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(215, 235, 255, 0.34);
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stat-label {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dbeafe;
+    }
+
+    .stat-sub {
+      margin-top: 1px;
+      font-size: 11.8px;
+      color: var(--text-dim);
+    }
+
+    /* Filter Toolbar with Sliding Liquid Glass Glider */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin: 8px 0 26px;
+      margin: 18px 0 26px;
     }
 
     .tabs-dock {
+      position: relative;
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
       padding: 6px;
       border-radius: 999px;
       border: 1px solid rgba(226, 238, 255, 0.2);
       background:
         radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.14), transparent 65%),
-        rgba(20, 26, 42, 0.5);
+        rgba(18, 24, 40, 0.54);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 5px rgba(138, 172, 255, 0.14),
-        0 10px 28px rgba(0, 0, 0, 0.32);
-      backdrop-filter: blur(20px) saturate(185%);
-      -webkit-backdrop-filter: blur(20px) saturate(185%);
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        inset 0 -1px 5px rgba(138, 172, 255, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+    }
+
+    .tab-glider {
+      position: absolute;
+      top: 6px;
+      left: 0;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      border: 1px solid rgba(235, 245, 255, 0.58);
+      background:
+        radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.44) 0%, transparent 62%),
+        linear-gradient(150deg, rgba(226, 240, 255, 0.28), rgba(125, 211, 252, 0.22) 55%, rgba(185, 167, 255, 0.24)),
+        rgba(56, 72, 108, 0.46);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.68),
+        inset 0 -1px 6px rgba(125, 211, 252, 0.28),
+        0 6px 18px rgba(0, 0, 0, 0.36);
+      transition: transform 0.38s var(--spring), width 0.38s var(--spring), opacity 0.2s ease;
     }
 
     .tab {
+      position: relative;
+      z-index: 1;
       appearance: none;
-      border: 1px solid transparent;
+      border: 0;
       background: transparent;
       color: var(--text-dim);
       padding: 8px 17px;
@@ -301,32 +488,21 @@
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.24s var(--spring), color 0.2s ease, border-color 0.22s ease, background 0.24s ease, box-shadow 0.24s var(--spring);
+      transition: color 0.2s ease, transform 0.22s var(--spring);
     }
 
     .tab:hover {
       color: #f8fafc;
-      transform: translateY(-1px) scale(1.03);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(226, 238, 255, 0.22);
+      transform: scale(1.03);
     }
 
     .tab:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .tab.active {
       color: #ffffff;
       font-weight: 600;
-      border-color: rgba(235, 245, 255, 0.55);
-      background:
-        radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.42) 0%, transparent 62%),
-        linear-gradient(150deg, rgba(226, 240, 255, 0.28), rgba(125, 211, 252, 0.2) 55%, rgba(185, 167, 255, 0.22)),
-        rgba(56, 72, 108, 0.42);
-      box-shadow:
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
-        inset 0 -1px 6px rgba(125, 211, 252, 0.25),
-        0 6px 18px rgba(0, 0, 0, 0.34);
     }
 
     .count-note {
@@ -334,12 +510,13 @@
       color: var(--text-dim);
     }
 
-    /* Works Grid */
+    /* Bento Featured + Symmetric 2x3 Works Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-      margin-bottom: 68px;
+      margin-bottom: 72px;
+      perspective: 1200px;
     }
 
     .card {
@@ -348,32 +525,90 @@
       border-radius: var(--radius);
       border: 1px solid var(--line);
       background:
-        linear-gradient(155deg, rgba(226, 238, 255, 0.08), rgba(167, 139, 250, 0.03) 56%, rgba(10, 14, 24, 0.35)),
+        linear-gradient(155deg, rgba(226, 238, 255, 0.09), rgba(167, 139, 250, 0.03) 56%, rgba(10, 14, 24, 0.38)),
         var(--glass-card);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 14px 34px rgba(0, 0, 0, 0.34);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      transition: transform 0.32s var(--spring), border-color 0.26s ease, box-shadow 0.32s var(--spring);
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 14px 36px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition:
+        transform 0.34s var(--spring),
+        opacity 0.52s var(--spring),
+        border-color 0.26s ease,
+        box-shadow 0.34s var(--spring);
+    }
+
+    .card.reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .card.reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .card.glass-hover::after {
       background: radial-gradient(
-        circle 280px at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.14),
-        rgba(125, 211, 252, 0.07) 44%,
+        circle 300px at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.15),
+        rgba(125, 211, 252, 0.08) 44%,
         transparent 72%
       );
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(215, 235, 255, 0.38);
+      border-color: rgba(215, 235, 255, 0.42);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.34),
-        0 24px 52px rgba(0, 0, 0, 0.46),
-        0 0 28px rgba(125, 211, 252, 0.1);
+        inset 0 1px 1.2px rgba(255, 255, 255, 0.38),
+        0 26px 58px rgba(0, 0, 0, 0.5),
+        0 0 34px rgba(125, 211, 252, 0.12);
+    }
+
+    /* Featured full-width bento lead card on desktop */
+    .card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+    }
+
+    .card.featured .thumb-wrap {
+      aspect-ratio: auto;
+      min-height: 330px;
+      height: 100%;
+    }
+
+    .card.featured .card-body {
+      padding: 28px 30px;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .card.featured .card-title {
+      font-size: clamp(21px, 2.2vw, 26px);
+    }
+
+    .card.featured .card-desc {
+      font-size: 14.5px;
+    }
+
+    .featured-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warm);
+      background: rgba(246, 196, 127, 0.12);
+      border: 1px solid rgba(246, 196, 127, 0.34);
     }
 
     .thumb-wrap {
@@ -393,53 +628,53 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.52s var(--spring), filter 0.3s ease;
+      transition: transform 0.56s var(--spring), filter 0.3s ease;
     }
 
     .card:hover .thumb-wrap img {
-      transform: scale(1.045);
+      transform: scale(1.05);
       filter: brightness(0.92);
     }
 
     .thumb-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.44) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.46) 100%);
     }
 
-    /* Liquid Glass play orb */
+    /* Liquid Glass Play Orb */
     .play-orb {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%) scale(0.95);
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.58);
       background:
-        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.44), transparent 58%),
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.46), transparent 58%),
         rgba(18, 26, 44, 0.42);
       box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.65),
-        inset 0 -2px 8px rgba(125, 211, 252, 0.24),
+        inset 0 1px 2px rgba(255, 255, 255, 0.68),
+        inset 0 -2px 8px rgba(125, 211, 252, 0.26),
         0 14px 32px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(14px) saturate(180%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      backdrop-filter: blur(14px) saturate(185%);
+      -webkit-backdrop-filter: blur(14px) saturate(185%);
       transition: transform 0.28s var(--spring), background 0.26s ease, border-color 0.24s ease, box-shadow 0.28s var(--spring);
     }
 
     .card:hover .play-orb {
-      transform: translate(-50%, -50%) scale(1.09);
-      border-color: rgba(255, 255, 255, 0.9);
+      transform: translate(-50%, -50%) scale(1.1);
+      border-color: rgba(255, 255, 255, 0.94);
       background:
-        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.72), transparent 56%),
-        rgba(125, 211, 252, 0.52);
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.76), transparent 56%),
+        rgba(125, 211, 252, 0.54);
       box-shadow:
-        inset 0 1px 3px rgba(255, 255, 255, 0.9),
-        0 0 26px rgba(125, 211, 252, 0.48),
+        inset 0 1px 3px rgba(255, 255, 255, 0.92),
+        0 0 30px rgba(125, 211, 252, 0.52),
         0 14px 32px rgba(0, 0, 0, 0.4);
     }
 
@@ -460,11 +695,11 @@
       font-size: 11.5px;
       font-weight: 500;
       color: #f1f5f9;
-      background: rgba(14, 20, 34, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      background: rgba(14, 20, 34, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(12px) saturate(165%);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
     }
 
     .badge-dur {
@@ -477,7 +712,7 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: #f8fafc;
-      background: rgba(6, 9, 16, 0.72);
+      background: rgba(6, 9, 16, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -496,6 +731,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -515,10 +751,10 @@
     .card-desc {
       margin: 0;
       display: grid;
-      gap: 4px;
+      gap: 5px;
       font-size: 13.8px;
       color: var(--text-soft);
-      line-height: 1.66;
+      line-height: 1.68;
       opacity: 0.92;
     }
 
@@ -541,7 +777,7 @@
       border-radius: 999px;
       color: #cbd5e1;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(226, 238, 255, 0.12);
+      border: 1px solid rgba(226, 238, 255, 0.13);
     }
 
     .card-actions {
@@ -556,29 +792,28 @@
       padding: 8px 16px;
       font-size: 13px;
       font-weight: 600;
-      font-family: inherit;
     }
 
     .card-actions .glass-pill.play {
-      border-color: rgba(125, 211, 252, 0.42);
+      border-color: rgba(125, 211, 252, 0.44);
       background:
-        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.24) 0%, transparent 62%),
-        rgba(56, 132, 188, 0.26);
+        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.26) 0%, transparent 62%),
+        rgba(56, 132, 188, 0.28);
       color: #e0f2fe;
     }
 
     .card-actions .glass-pill.live {
-      border-color: rgba(196, 181, 253, 0.44);
+      border-color: rgba(196, 181, 253, 0.46);
       background:
-        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.24) 0%, transparent 62%),
-        rgba(124, 92, 214, 0.26);
+        radial-gradient(ellipse at 25% 0%, rgba(255, 255, 255, 0.26) 0%, transparent 62%),
+        rgba(124, 92, 214, 0.28);
       color: #ede9fe;
     }
 
-    /* Minimal Footer (no duplicated nav) */
+    /* Minimal Footer */
     footer.site-footer {
       border-top: 1px solid rgba(226, 238, 255, 0.08);
-      padding: 28px 0 46px;
+      padding: 28px 0 48px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -601,7 +836,7 @@
       font-weight: 500;
     }
 
-    /* Modal Player */
+    /* Cinematic Modal Player with Prev/Next Switcher */
     .modal {
       position: fixed;
       inset: 0;
@@ -610,28 +845,28 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(4, 6, 11, 0.82);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(3, 5, 10, 0.84);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
     }
 
     .modal.open { display: flex; }
 
     .modal-dialog {
       width: 100%;
-      max-width: 1000px;
-      background: rgba(13, 17, 27, 0.92);
-      border: 1px solid rgba(226, 238, 255, 0.2);
-      border-radius: 22px;
+      max-width: 1020px;
+      background: rgba(12, 16, 27, 0.92);
+      border: 1px solid rgba(226, 238, 255, 0.22);
+      border-radius: 24px;
       overflow: hidden;
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        0 32px 90px rgba(0, 0, 0, 0.65);
-      animation: popIn 0.22s var(--spring);
+        inset 0 1px 1.2px rgba(255, 255, 255, 0.32),
+        0 34px 96px rgba(0, 0, 0, 0.7);
+      animation: popIn 0.24s var(--spring);
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.982); }
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
       to { opacity: 1; transform: none; }
     }
 
@@ -644,11 +879,32 @@
       border-bottom: 1px solid rgba(226, 238, 255, 0.1);
     }
 
+    .modal-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .modal-title {
       margin: 0;
       font-size: 16.5px;
       font-weight: 700;
       color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-index {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(226, 238, 255, 0.12);
     }
 
     .modal-close {
@@ -657,6 +913,7 @@
       padding: 0;
       font-size: 19px;
       line-height: 1;
+      flex: none;
     }
 
     .player-shell {
@@ -699,84 +956,130 @@
     .modal-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .modal-links .glass-pill {
-      padding: 8px 15px;
-      font-size: 13px;
+      padding: 7px 14px;
+      font-size: 12.8px;
       font-weight: 500;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
+      .card.featured {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+      }
+      .card.featured .thumb-wrap {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+      }
+      .card.featured .card-body {
+        padding: 20px 22px 22px;
+      }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .stats-strip { grid-template-columns: 1fr; max-width: 100%; }
       .wrap { padding: 0 16px; }
-      .hero { padding: 42px 0 28px; }
+      .hero { padding: 44px 0 28px; }
       .nav-inner { height: auto; padding: 12px 0; flex-wrap: wrap; }
       .nav-links { gap: 6px; }
       .nav-links .glass-pill { padding: 6px 12px; font-size: 12.5px; }
       .tabs-dock { border-radius: 20px; }
+      .tab-glider { display: none; }
+      .tab.active {
+        background: rgba(125, 211, 252, 0.2);
+        border: 1px solid rgba(235, 245, 255, 0.45);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .aurora-orb, .brand-dot, .live-dot { animation: none !important; }
+      .hero-enter { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+      .card.reveal { opacity: 1 !important; transform: none !important; }
+      .cursor-spotlight { display: none !important; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-      }
-      .glass-pill:hover, .card:hover, .tab:hover, .card:hover .thumb-wrap img {
-        transform: none !important;
       }
     }
   </style>
 </head>
 <body id="top">
-  <div class="ambient" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-a"></div>
+    <div class="aurora-orb orb-b"></div>
+    <div class="aurora-orb orb-c"></div>
+    <div class="film-grid"></div>
+  </div>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="./">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>吴昊 · 作品集</span>
+        <span>吴昊 · Portfolio</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a class="glass-pill glass-hover" href="#works"><span>作品列表</span></a>
+        <a class="glass-pill glass-hover" href="#works"><span>作品精选</span></a>
         <a class="glass-pill glass-hover accent" href="./site/"><span>个人简历站 ↗</span></a>
         <a class="glass-pill glass-hover" href="https://github.com/28-miclearner/28-miclearner.github.io" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">广东外语外贸大学 · 数字经济硕士在读</div>
-      <h1>吴昊 · AI 内容与交互作品集</h1>
-      <div class="hero-intro">
-        <p>聚焦 AI 视频创作、商业案例可视化与轻量化交互落地，探索 AI 工具在内容生产与产品展示中的实际应用。</p>
-        <p>覆盖分镜脚本设计、多轮成片审看迭代与场景化交付——点击下方封面即可直接在线观看，完整履历与简历下载请点击右上角进入个人简历站。</p>
+      <div class="eyebrow hero-enter d1">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>2026 Portfolio · 广东外语外贸大学 数字经济硕士在读</span>
+      </div>
+      <h1 class="hero-enter d2">吴昊 · AI 视频与创意工程作品集</h1>
+      <div class="hero-intro hero-enter d3">
+        <p>专注代码直出动画、视觉叙事、商业数据可视化与交互网页创作。</p>
+        <p>从分镜脚本、逐帧渲染到成片精调，所有视频均已转为网页流媒体高清版——点击封面即可在线观看，完整履历与简历下载请点击右上角进入个人简历站。</p>
+      </div>
+      <div class="stats-strip hero-enter d4" aria-label="作品概览">
+        <div class="stat-card glass-hover">
+          <div class="stat-num">07</div>
+          <div class="stat-label">精选线上成品</div>
+          <div class="stat-sub">5 部高清视频 · 2 个互动网页</div>
+        </div>
+        <div class="stat-card glass-hover">
+          <div class="stat-num">1080p</div>
+          <div class="stat-label">流媒体即点即播</div>
+          <div class="stat-sub">H.264 + FastStart 秒开缓冲</div>
+        </div>
+        <div class="stat-card glass-hover">
+          <div class="stat-num">AI + Code</div>
+          <div class="stat-label">全流程制作</div>
+          <div class="stat-sub">Remotion · WebGL2 · Canvas · Three.js</div>
+        </div>
       </div>
     </section>
 
     <section id="works">
       <div class="toolbar">
-        <div class="tabs-dock" role="tablist" aria-label="作品分类筛选">
-          <button class="tab glass-hover active" type="button" role="tab" aria-selected="true" data-filter="all"><span>全部作品 (7)</span></button>
-          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="narrative"><span>视频叙事与动效</span></button>
-          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="brand-data"><span>品牌与商业可视化</span></button>
-          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="web"><span>交互网页演示</span></button>
+        <div class="tabs-dock" id="tabsDock" role="tablist" aria-label="作品分类筛选">
+          <div class="tab-glider" id="tabGlider" aria-hidden="true"></div>
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">全部作品 (7)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="code-anim">代码直出动画</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="brand-data">品牌与商业可视化</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="web-demo">交互网页演示</button>
         </div>
-        <span class="count-note" id="countNote">共 7 个作品 · 点击封面即可在线观看</span>
+        <span class="count-note" id="countNote">当前展示 7 件作品 · 点击封面即可在线观看</span>
       </div>
 
       <div class="grid" id="grid"></div>
     </section>
 
     <footer class="site-footer">
-      <div>© 2026 吴昊</div>
+      <div>© 2026 吴昊 · Built with Liquid Glass &amp; GitHub Releases</div>
       <div class="footer-right">
         <a class="glass-pill glass-hover" href="mailto:2507920882@qq.com"><span>2507920882@qq.com</span></a>
         <a class="glass-pill glass-hover" href="#top"><span>回到顶部 ↑</span></a>
@@ -784,11 +1087,14 @@
     </footer>
   </main>
 
-  <!-- Video Lightbox Modal -->
+  <!-- Cinematic Modal Player -->
   <div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="modal-title" id="modalTitle">正在播放</h3>
+        <div class="modal-head-left">
+          <h3 class="modal-title" id="modalTitle">正在播放</h3>
+          <span class="modal-index" id="modalIndex">1 / 7</span>
+        </div>
         <button class="glass-pill glass-hover modal-close" type="button" id="modalClose" aria-label="关闭播放器"><span>&times;</span></button>
       </div>
       <div class="player-shell">
@@ -799,33 +1105,39 @@
           <div class="modal-desc" id="modalDesc"></div>
           <div class="tags" id="modalTags"></div>
         </div>
-        <div class="modal-links" id="modalLinks"></div>
+        <div class="modal-links">
+          <button class="glass-pill glass-hover" type="button" id="prevWork"><span>← 上一个</span></button>
+          <button class="glass-pill glass-hover" type="button" id="nextWork"><span>下一个 →</span></button>
+          <span id="modalExtraLinks" style="display:inline-flex;gap:8px;flex-wrap:wrap;"></span>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     const RELEASE_BASE = "https://github.com/28-miclearner/28-miclearner.github.io/releases/download/v1.0-videos/";
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const WORKS = [
       {
         id: "gouzhiqishi-mv",
-        title: "《勾指起誓》二维贴纸故事 MV",
-        category: "narrative",
-        categoryLabel: "视频叙事与动效",
+        title: "《勾指起誓》Q版贴纸故事 MV",
+        category: "code-anim",
+        categoryLabel: "代码直出动画",
         duration: "03:11",
         spec: "1080p · H.264",
+        featured: true,
         file: "gouzhiqishi-mv.mp4",
         poster: "./posters/gouzhiqishi-mv.jpg",
         descLines: [
-          "融合手绘动态贴纸、关键帧替换与节奏弹出字幕的完整叙事 MV。",
-          "结合 Remotion、OpenCV 与 FFmpeg 完成自动化渲染与多轮节奏精调。"
+          "二维手绘动态贴纸、关键帧替换、灵动弹出字幕与纸偶剧场风格的完整音乐 MV。",
+          "基于 Remotion + Python OpenCV + FFmpeg 自动化管线逐段渲染并精细卡点合成。"
         ],
-        tags: ["Remotion", "OpenCV", "FFmpeg", "分镜与卡点"]
+        tags: ["Remotion", "OpenCV", "FFmpeg", "叙事分镜", "音乐卡点"]
       },
       {
         id: "gdufs-promo-v4",
-        title: "广东外语外贸大学校园宣传片",
+        title: "广外（GDUFS）品牌校园宣传片",
         category: "brand-data",
         categoryLabel: "品牌与商业可视化",
         duration: "00:43",
@@ -833,29 +1145,29 @@
         file: "gdufs-promo-v4.mp4",
         poster: "./posters/gdufs-promo-v4.jpg",
         descLines: [
-          "43 秒节奏卡点校园品牌宣传片，融入三维地球缩放、真实 GIS 双校区路网与新闻快闪。",
-          "按时间点逐帧审看迭代，精准把控第 9 秒双校区画面、地名标注与片尾光效。"
+          "融合 WebGL2 三维地球与多尺度真实 GIS 路网（NASA Black Marble / OSM 小谷围校区）。",
+          "严格贴合 120 BPM 原声节拍卡点，通过 Playwright 确定性逐帧管线渲染完成。"
         ],
-        tags: ["WebGL2", "GIS 路网", "120 BPM 卡点", "AI 视频迭代"]
+        tags: ["Motion2Code", "WebGL2", "GIS 路网", "Canvas 2D", "Playwright"]
       },
       {
         id: "detour-vibe-film",
-        title: "《绕路者》无旁白知识短片",
-        category: "narrative",
-        categoryLabel: "视频叙事与动效",
+        title: "《绕路者》Vibe 知识短片",
+        category: "code-anim",
+        categoryLabel: "代码直出动画",
         duration: "00:58",
         spec: "1080p · 30fps",
         file: "detour-vibe-film.mp4",
         poster: "./posters/detour-vibe-film.jpg",
         descLines: [
-          "副题「算法眼中的人类文明」，以等高线山体与“最优直线 vs 盘山弯路”构建核心隐喻。",
-          "无旁白纯字幕叙事，全程通过 Canvas 代码逐帧绘制并匹配合成配乐。"
+          "副题「算法眼中的人类文明」，以等高线山体与“最优直线 vs 盘山弯路”作为核心隐喻。",
+          "无旁白纯字幕科普叙事，全程由 HTML5 Canvas 代码逐帧绘制并搭配合成配乐。"
         ],
-        tags: ["Canvas 动画", "视觉隐喻", "无旁白叙事", "合成配乐"]
+        tags: ["Canvas", "Vibe Film", "视觉隐喻", "合成配乐"]
       },
       {
         id: "shein-digital-trade",
-        title: "SHEIN 跨境数字贸易案例短片",
+        title: "SHEIN 跨境数字贸易可视化短片",
         category: "brand-data",
         categoryLabel: "品牌与商业可视化",
         duration: "04:16",
@@ -863,57 +1175,57 @@
         file: "shein-digital-trade.mp4",
         poster: "./posters/shein-digital-trade.jpg",
         descLines: [
-          "将数字经济课程案例 PPT 改编为 4 分钟数据可视化动画，拆解小单快反与跨境履约闭环。",
-          "区分课堂展示与公开发布两种场景，重构片头、署名与结语以适配外部传播。"
+          "基于数字经济课程案例与公开资料，直观拆解小单快反、双边市场与贸易数字化闭环。",
+          "区分课堂展示与公开发布场景重构片头与结语，全程由代码直出数据动画呈现。"
         ],
-        tags: ["数字经济", "数据可视化", "跨境贸易", "场景化改编"]
+        tags: ["数据可视化", "数字经济", "跨境电商", "商业叙事"]
       },
       {
         id: "gemini4-neon",
         title: "GEMINI 4 NEON 概念动效片",
-        category: "narrative",
-        categoryLabel: "视频叙事与动效",
+        category: "code-anim",
+        categoryLabel: "代码直出动画",
         duration: "00:18",
         spec: "1080p · 30fps",
         file: "gemini4-neon.mp4",
         poster: "./posters/gemini4-neon.jpg",
         descLines: [
-          "18 秒高饱和霓虹科技风动态视觉概念片，探索 AI 代码直出高频节奏动效的表现力。",
-          "基于 Puppeteer 无头浏览器逐帧渲染，并由 FFmpeg 合成 1080p 高清成片。"
+          "高饱和霓虹科技风品牌概念动效短片，探索代码直出高密度视觉节奏的表现力。",
+          "通过 Puppeteer 无头浏览器逐帧渲染，并由 FFmpeg 合成 1080p 高清成片。"
         ],
         tags: ["Puppeteer", "Motion Design", "FFmpeg", "科技动效"]
       },
       {
         id: "noel-demo",
         title: "圣诞树",
-        category: "web",
+        category: "web-demo",
         categoryLabel: "交互网页演示",
         duration: "00:57",
         spec: "1080p · 录屏 + 在线体验",
         file: "noel-demo.mp4",
         poster: "./posters/noel-demo.jpg",
         descLines: [
-          "基于 Three.js 粒子圣诞树与 MediaPipe 手部识别打造的 3D 交互网页。",
-          "支持鼠标操控及摄像头手势拉幕、展开星云与烟花终场，点击即可直接在线体验。"
+          "基于 Three.js 粒子圣诞树与 MediaPipe 手部识别实现的 3D 互动网页。",
+          "支持挥手拉幕、张掌展开星云、握拳聚合及烟花终场，点击即可直接进入线上体验。"
         ],
-        tags: ["Three.js", "MediaPipe", "手势交互", "在线体验"],
+        tags: ["Three.js", "MediaPipe", "WebGL", "手势交互"],
         liveUrl: "./noel/",
         liveLabel: "打开圣诞树 ↗"
       },
       {
         id: "personal-site-demo",
-        title: "吴昊 · 个人简历网站",
-        category: "web",
+        title: "吴昊 · 个人作品集网站",
+        category: "web-demo",
         categoryLabel: "交互网页演示",
         duration: "01:04",
         spec: "1080p · 录屏 + 在线体验",
         file: "personal-site-demo.mp4",
         poster: "./posters/personal-site-demo.jpg",
         descLines: [
-          "集成鼠标交互动态人像、教育与实习时间线及多版本简历下载的个人主页。",
-          "支持在线查阅最新版 AI 产品实习简历 PDF，或下载 PDF / Word 原件。"
+          "集成鼠标交互 3D 表情人像、教育与实习时间线及多版本简历下载的个人主页。",
+          "支持直接在线查阅最新版 AI 产品实习简历 PDF，或一键下载 PDF / Word 原件。"
         ],
-        tags: ["React", "Framer Motion", "交互简历", "在线体验"],
+        tags: ["React", "Framer Motion", "Tailwind CSS", "交互简历"],
         liveUrl: "./site/",
         liveLabel: "进入个人简历站 ↗"
       }
@@ -921,25 +1233,60 @@
 
     const grid = document.getElementById("grid");
     const countNote = document.getElementById("countNote");
+    const tabsDock = document.getElementById("tabsDock");
+    const tabGlider = document.getElementById("tabGlider");
+    const scrollProgress = document.getElementById("scrollProgress");
+    const cursorSpotlight = document.getElementById("cursorSpotlight");
+
     const modal = document.getElementById("playerModal");
     const modalTitle = document.getElementById("modalTitle");
+    const modalIndex = document.getElementById("modalIndex");
     const modalVideo = document.getElementById("modalVideo");
     const modalDesc = document.getElementById("modalDesc");
     const modalTags = document.getElementById("modalTags");
-    const modalLinks = document.getElementById("modalLinks");
+    const modalExtraLinks = document.getElementById("modalExtraLinks");
     const modalClose = document.getElementById("modalClose");
+    const prevWorkBtn = document.getElementById("prevWork");
+    const nextWorkBtn = document.getElementById("nextWork");
+
+    let currentList = [...WORKS];
+    let activeModalIndex = 0;
+
+    let revealObserver = null;
+    if ("IntersectionObserver" in window && !REDUCED_MOTION) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    }
+
+    function updateTabGlider() {
+      const activeBtn = tabsDock.querySelector(".tab.active");
+      if (!activeBtn) return;
+      const dockRect = tabsDock.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const x = btnRect.left - dockRect.left - 1;
+      tabGlider.style.width = `${btnRect.width}px`;
+      tabGlider.style.transform = `translateX(${x}px)`;
+    }
 
     function render(filter) {
-      const list = filter === "all" ? WORKS : WORKS.filter(w => w.category === filter);
-      countNote.textContent = `共 ${list.length} 个作品 · 点击封面即可在线观看`;
-      grid.innerHTML = list.map(w => {
+      currentList = filter === "all" ? WORKS : WORKS.filter(w => w.category === filter);
+      countNote.textContent = `当前展示 ${currentList.length} 件作品 · 点击封面即可在线观看`;
+
+      grid.innerHTML = currentList.map((w, idx) => {
+        const isFeatured = filter === "all" && w.featured;
         const liveBtn = w.liveUrl
           ? `<a class="glass-pill glass-hover live" href="${w.liveUrl}"><span>${w.liveLabel}</span></a>`
           : "";
         return `
-          <article class="card glass-hover" data-category="${w.category}">
+          <article class="card glass-hover${isFeatured ? " featured" : ""}${REDUCED_MOTION ? "" : " reveal"}" data-category="${w.category}" style="transition-delay:${Math.min(idx * 55, 280)}ms">
             <button class="thumb-wrap" type="button" data-play-id="${w.id}" aria-label="播放 ${w.title}">
-              <img src="${w.poster}" alt="${w.title} 封面" loading="lazy">
+              <img src="${w.poster}" alt="${w.title} 封面" loading="${idx < 2 ? "eager" : "lazy"}">
               <div class="thumb-scrim" aria-hidden="true"></div>
               <span class="badge-cat">${w.categoryLabel}</span>
               <span class="badge-dur">${w.duration}</span>
@@ -948,6 +1295,7 @@
               </span>
             </button>
             <div class="card-body">
+              ${isFeatured ? `<span class="featured-tag">★ Featured · 代表作</span>` : ""}
               <div class="card-title-row">
                 <h3 class="card-title">${w.title}</h3>
                 <span class="card-spec">${w.spec}</span>
@@ -959,31 +1307,67 @@
                 ${w.tags.map(t => `<span class="tag">${t}</span>`).join("")}
               </div>
               <div class="card-actions">
-                <button class="glass-pill glass-hover play" type="button" data-play-id="${w.id}"><span>▶ 播放视频</span></button>
+                <button class="glass-pill glass-hover play" type="button" data-play-id="${w.id}"><span>▶ 立即播放</span></button>
                 ${liveBtn}
               </div>
             </div>
           </article>
         `;
       }).join("");
+
+      const cards = grid.querySelectorAll(".card");
+      cards.forEach((card) => {
+        if (revealObserver) {
+          revealObserver.observe(card);
+        } else {
+          card.classList.add("is-visible");
+        }
+        // Subtle 3D tilt on desktop pointers
+        if (!REDUCED_MOTION) {
+          card.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 4.4;
+            const rotX = (0.5 - py) * 3.6;
+            card.style.transitionDelay = "0ms";
+            card.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-5px)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transitionDelay = "0ms";
+            card.style.transform = "";
+          });
+        }
+      });
+
+      requestAnimationFrame(updateTabGlider);
     }
 
-    function openPlayer(id) {
-      const w = WORKS.find(item => item.id === id);
-      if (!w) return;
+    function loadModalByIndex(idx) {
+      if (!currentList.length) return;
+      activeModalIndex = (idx + currentList.length) % currentList.length;
+      const w = currentList[activeModalIndex];
       const url = RELEASE_BASE + w.file;
       modalTitle.textContent = w.title;
+      modalIndex.textContent = `${activeModalIndex + 1} / ${currentList.length}`;
       modalDesc.innerHTML = w.descLines.map(line => `<span>${line}</span>`).join("");
       modalTags.innerHTML = w.tags.map(t => `<span class="tag">${t}</span>`).join("");
-      modalLinks.innerHTML = `
+      modalExtraLinks.innerHTML = `
         ${w.liveUrl ? `<a class="glass-pill glass-hover live" href="${w.liveUrl}"><span>${w.liveLabel}</span></a>` : ""}
-        <a class="glass-pill glass-hover" href="${url}" target="_blank" rel="noopener"><span>新窗口播放 / 下载 ↗</span></a>
+        <a class="glass-pill glass-hover" href="${url}" target="_blank" rel="noopener"><span>新窗口 / 下载 ↗</span></a>
       `;
       modalVideo.poster = w.poster;
       modalVideo.src = url;
+      modalVideo.play().catch(() => {});
+    }
+
+    function openPlayer(id) {
+      const idx = currentList.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      loadModalByIndex(idx);
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
-      modalVideo.play().catch(() => {});
     }
 
     function closePlayer() {
@@ -994,14 +1378,55 @@
       modalVideo.load();
     }
 
-    /* Cursor-following Liquid Glass highlight */
+    /* Smooth scroll progress bar */
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${pct})`;
+    }
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", () => {
+      updateScrollProgress();
+      updateTabGlider();
+    });
+
+    /* Cursor-following Liquid Glass highlight + gentle page spotlight */
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.3;
+    let currX = targetX;
+    let currY = targetY;
+    let rafActive = false;
+
+    function tickSpotlight() {
+      currX += (targetX - currX) * 0.12;
+      currY += (targetY - currY) * 0.12;
+      cursorSpotlight.style.setProperty("--sx", `${currX.toFixed(1)}px`);
+      cursorSpotlight.style.setProperty("--sy", `${currY.toFixed(1)}px`);
+      if (Math.abs(targetX - currX) > 0.5 || Math.abs(targetY - currY) > 0.5) {
+        requestAnimationFrame(tickSpotlight);
+      } else {
+        rafActive = false;
+      }
+    }
+
     document.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || !(e.target instanceof Element)) return;
+      if (e.pointerType !== "mouse") return;
+      if (!REDUCED_MOTION) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        cursorSpotlight.style.opacity = "1";
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickSpotlight);
+        }
+      }
+      if (!(e.target instanceof Element)) return;
       const el = e.target.closest(".glass-hover");
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - rect.left) + "px");
-      el.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      el.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
 
     document.addEventListener("click", (e) => {
@@ -1022,15 +1447,23 @@
       }
     });
 
+    prevWorkBtn.addEventListener("click", () => loadModalByIndex(activeModalIndex - 1));
+    nextWorkBtn.addEventListener("click", () => loadModalByIndex(activeModalIndex + 1));
     modalClose.addEventListener("click", closePlayer);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closePlayer();
     });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closePlayer();
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closePlayer();
+      if (e.key === "ArrowLeft") loadModalByIndex(activeModalIndex - 1);
+      if (e.key === "ArrowRight") loadModalByIndex(activeModalIndex + 1);
     });
 
     render("all");
+    updateScrollProgress();
+    window.addEventListener("load", updateTabGlider);
   </script>
 </body>
 </html>
