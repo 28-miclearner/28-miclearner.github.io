@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>吴昊 · 个人作品集</title>
-  <meta name="description" content="广东外语外贸大学数字经济专业硕士在读，平时用 AI 工具做的一些视频和小网页作品。">
+  <title>吴昊 · AI 内容与交互作品集</title>
+  <meta name="description" content="广东外语外贸大学数字经济硕士在读。聚焦 AI 视频创作、商业案例可视化与轻量化交互原型落地。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -753,12 +753,11 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">广东外语外贸大学 · 数字经济研一</div>
-      <h1>你好，我是吴昊</h1>
+      <div class="eyebrow">广东外语外贸大学 · 数字经济硕士在读</div>
+      <h1>吴昊 · AI 内容与交互作品集</h1>
       <div class="hero-intro">
-        <p>数字经济专业硕士在读，平时喜欢折腾 AI 工具，试着用它把一些想法做成视频和小网页。</p>
-        <p>我不是专业的前端或视频科班出身，更多是在课程汇报、个人兴趣和反复改稿里边学边做。</p>
-        <p>下面放了几个近期的成品，点开封面就能直接看；想看完整履历或下载简历，可以点右上角进个人简历站。</p>
+        <p>聚焦 AI 视频创作、商业案例可视化与轻量化交互落地，探索 AI 工具在内容生产与产品展示中的实际应用。</p>
+        <p>覆盖分镜脚本设计、多轮成片审看迭代与场景化交付——点击下方封面即可直接在线观看，完整履历与简历下载请点击右上角进入个人简历站。</p>
       </div>
     </section>
 
@@ -766,10 +765,11 @@
       <div class="toolbar">
         <div class="tabs-dock" role="tablist" aria-label="作品分类筛选">
           <button class="tab glass-hover active" type="button" role="tab" aria-selected="true" data-filter="all"><span>全部作品 (7)</span></button>
-          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="video"><span>AI 视频 (5)</span></button>
-          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="web"><span>互动小网页 (2)</span></button>
+          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="narrative"><span>视频叙事与动效</span></button>
+          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="brand-data"><span>品牌与商业可视化</span></button>
+          <button class="tab glass-hover" type="button" role="tab" aria-selected="false" data-filter="web"><span>交互网页演示</span></button>
         </div>
-        <span class="count-note" id="countNote">共 7 个作品 · 点封面可直接播放</span>
+        <span class="count-note" id="countNote">共 7 个作品 · 点击封面即可在线观看</span>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -810,110 +810,110 @@
     const WORKS = [
       {
         id: "gouzhiqishi-mv",
-        title: "《勾指起誓》贴纸风 MV",
-        category: "video",
-        categoryLabel: "AI 视频",
+        title: "《勾指起誓》二维贴纸故事 MV",
+        category: "narrative",
+        categoryLabel: "视频叙事与动效",
         duration: "03:11",
-        spec: "1080p",
+        spec: "1080p · H.264",
         file: "gouzhiqishi-mv.mp4",
         poster: "./posters/gouzhiqishi-mv.jpg",
         descLines: [
-          "喜欢这首歌，就试着用 AI 配合脚本做了版 Q 版贴纸风 MV。",
-          "做了动态贴纸、歌词弹出和几段小剧场转场，反复调了好几版节奏。"
+          "融合手绘动态贴纸、关键帧替换与节奏弹出字幕的完整叙事 MV。",
+          "结合 Remotion、OpenCV 与 FFmpeg 完成自动化渲染与多轮节奏精调。"
         ],
-        tags: ["AI 辅助制作", "动态贴纸", "音乐 MV"]
+        tags: ["Remotion", "OpenCV", "FFmpeg", "分镜与卡点"]
       },
       {
         id: "gdufs-promo-v4",
-        title: "广外校园宣传片",
-        category: "video",
-        categoryLabel: "AI 视频",
+        title: "广东外语外贸大学校园宣传片",
+        category: "brand-data",
+        categoryLabel: "品牌与商业可视化",
         duration: "00:43",
-        spec: "1080p",
+        spec: "1080p · 30fps",
         file: "gdufs-promo-v4.mp4",
         poster: "./posters/gdufs-promo-v4.jpg",
         descLines: [
-          "给自己学校做的一支 43 秒节奏向宣传片。",
-          "照着参考片的卡点定分镜、逐帧提修改意见，加了南北校区和地图缩放画面。"
+          "43 秒节奏卡点校园品牌宣传片，融入三维地球缩放、真实 GIS 双校区路网与新闻快闪。",
+          "按时间点逐帧审看迭代，精准把控第 9 秒双校区画面、地名标注与片尾光效。"
         ],
-        tags: ["校园宣传片", "音乐卡点", "分镜迭代"]
+        tags: ["WebGL2", "GIS 路网", "120 BPM 卡点", "AI 视频迭代"]
       },
       {
         id: "detour-vibe-film",
-        title: "《绕路者》无旁白小短片",
-        category: "video",
-        categoryLabel: "AI 视频",
+        title: "《绕路者》无旁白知识短片",
+        category: "narrative",
+        categoryLabel: "视频叙事与动效",
         duration: "00:58",
-        spec: "1080p",
+        spec: "1080p · 30fps",
         file: "detour-vibe-film.mp4",
         poster: "./posters/detour-vibe-film.jpg",
         descLines: [
-          "模仿无旁白科普短片做的一次尝试，聊的是「效率」和「绕远路」。",
-          "全程没有配音，只靠底部字幕和画面动画把想法讲出来。"
+          "副题「算法眼中的人类文明」，以等高线山体与“最优直线 vs 盘山弯路”构建核心隐喻。",
+          "无旁白纯字幕叙事，全程通过 Canvas 代码逐帧绘制并匹配合成配乐。"
         ],
-        tags: ["无旁白短片", "字幕叙事", "AI 动画"]
+        tags: ["Canvas 动画", "视觉隐喻", "无旁白叙事", "合成配乐"]
       },
       {
         id: "shein-digital-trade",
-        title: "SHEIN 数字贸易案例短片",
-        category: "video",
-        categoryLabel: "AI 视频",
+        title: "SHEIN 跨境数字贸易案例短片",
+        category: "brand-data",
+        categoryLabel: "品牌与商业可视化",
         duration: "04:16",
-        spec: "1080p",
+        spec: "1080p · 30fps",
         file: "shein-digital-trade.mp4",
         poster: "./posters/shein-digital-trade.jpg",
         descLines: [
-          "专业课小组汇报的衍生作品，把原本的案例 PPT 改成了 4 分钟的动画短片。",
-          "后来又区分场景改了公开版，把小单快反、履约和数字化环节讲得更直观。"
+          "将数字经济课程案例 PPT 改编为 4 分钟数据可视化动画，拆解小单快反与跨境履约闭环。",
+          "区分课堂展示与公开发布两种场景，重构片头、署名与结语以适配外部传播。"
         ],
-        tags: ["数字经济案例", "PPT 改编", "课堂项目"]
+        tags: ["数字经济", "数据可视化", "跨境贸易", "场景化改编"]
       },
       {
         id: "gemini4-neon",
-        title: "霓虹节奏动效小片",
-        category: "video",
-        categoryLabel: "AI 视频",
+        title: "GEMINI 4 NEON 概念动效片",
+        category: "narrative",
+        categoryLabel: "视频叙事与动效",
         duration: "00:18",
-        spec: "1080p",
+        spec: "1080p · 30fps",
         file: "gemini4-neon.mp4",
         poster: "./posters/gemini4-neon.jpg",
         descLines: [
-          "一支 18 秒的霓虹风格小练习。",
-          "主要用来测试让 AI 写代码直接渲染高节奏动效画面的效果。"
+          "18 秒高饱和霓虹科技风动态视觉概念片，探索 AI 代码直出高频节奏动效的表现力。",
+          "基于 Puppeteer 无头浏览器逐帧渲染，并由 FFmpeg 合成 1080p 高清成片。"
         ],
-        tags: ["动效练习", "AI 生成", "短片"]
+        tags: ["Puppeteer", "Motion Design", "FFmpeg", "科技动效"]
       },
       {
         id: "noel-demo",
         title: "圣诞树",
         category: "web",
-        categoryLabel: "互动小网页",
+        categoryLabel: "交互网页演示",
         duration: "00:57",
-        spec: "录屏演示 + 在线体验",
+        spec: "1080p · 录屏 + 在线体验",
         file: "noel-demo.mp4",
         poster: "./posters/noel-demo.jpg",
         descLines: [
-          "圣诞节时用 AI 一起做的 3D 粒子圣诞树小网页。",
-          "可以用鼠标点着玩，也可以开摄像头挥手拉幕、展开星云和放烟花。"
+          "基于 Three.js 粒子圣诞树与 MediaPipe 手部识别打造的 3D 交互网页。",
+          "支持鼠标操控及摄像头手势拉幕、展开星云与烟花终场，点击即可直接在线体验。"
         ],
-        tags: ["3D 粒子", "手势互动", "可在线打开"],
+        tags: ["Three.js", "MediaPipe", "手势交互", "在线体验"],
         liveUrl: "./noel/",
         liveLabel: "打开圣诞树 ↗"
       },
       {
         id: "personal-site-demo",
-        title: "个人简历网站",
+        title: "吴昊 · 个人简历网站",
         category: "web",
-        categoryLabel: "互动小网页",
+        categoryLabel: "交互网页演示",
         duration: "01:04",
-        spec: "录屏演示 + 在线体验",
+        spec: "1080p · 录屏 + 在线体验",
         file: "personal-site-demo.mp4",
         poster: "./posters/personal-site-demo.jpg",
         descLines: [
-          "自己搭的个人主页，放了会跟着鼠标动的头像和完整的教育、实习经历。",
-          "里面可以直接在线看最新简历，也可以下载 PDF 或 Word。"
+          "集成鼠标交互动态人像、教育与实习时间线及多版本简历下载的个人主页。",
+          "支持在线查阅最新版 AI 产品实习简历 PDF，或下载 PDF / Word 原件。"
         ],
-        tags: ["个人主页", "在线简历", "可在线打开"],
+        tags: ["React", "Framer Motion", "交互简历", "在线体验"],
         liveUrl: "./site/",
         liveLabel: "进入个人简历站 ↗"
       }
@@ -931,7 +931,7 @@
 
     function render(filter) {
       const list = filter === "all" ? WORKS : WORKS.filter(w => w.category === filter);
-      countNote.textContent = `共 ${list.length} 个作品 · 点封面可直接播放`;
+      countNote.textContent = `共 ${list.length} 个作品 · 点击封面即可在线观看`;
       grid.innerHTML = list.map(w => {
         const liveBtn = w.liveUrl
           ? `<a class="glass-pill glass-hover live" href="${w.liveUrl}"><span>${w.liveLabel}</span></a>`
